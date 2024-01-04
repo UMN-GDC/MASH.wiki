@@ -62,7 +62,7 @@ It has been suggested that a SNP effect is related to its observed frequency. AD
 # Appendix of symbols
 
 | Symbol | Definition |
-|: ------ |: ---------- |
+| ------ | ---------- |
 | $N$ | Number of subjects |
 | $M$ | Number of SNPs |
 | $O$ | Number of ancestries |
