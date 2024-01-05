@@ -1,6 +1,8 @@
 
 This simulation completely generates [genotypes](#genotype-simulation) (G) and [phenotypes](#phenotypes) (Y) for multiple simulated [ancestries](#ancestries) while controlling for the heritability ($h^2$) within and across said ancestries. The genotypes are generated from a set of simulated allelic frequencies ($f$). We simulate ancestries by creating clusters of allelic frequencies
 
+![Full simulation design](figures/Simulation_diagram.png)
+
 
 # Genotype simulation
 
@@ -16,8 +18,7 @@ Each of these steps are outlined in further detail below
 
 Each subject ($i\in \{1\dots N\}$) in this simulation is assumed to come from exactly one of multiple ancestries (there is no admixing). Each ancestry is assumed to spring from a common ancestor (as is supported through modern evolutionary theory). 
 
-Insert an image here
-
+![Diagram of ancestral relatedness structure](figures/relatednessTree.png)
 
 The common ancester is defined by a vector of allelic frequencies ($f_{*0}$) across all SNPs ($j\in \{1\dots M\}$). The common allele frequencies are simulated form a uniform distribution with lower and upper parameters 0.05 and 0.95 to avoid allele frequencies that would be filtered out for analysis anyway (minor allele frequencies < 0.05). The sampling distribution is desribed as
 

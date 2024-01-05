@@ -1,0 +1,8 @@
+// Related Tree
+graph {
+	C [label="Common Ancestry"]
+	1 [label="Ancestry 1"]
+	2 [label="Ancestry 2"]
+	C -- 1
+	C -- 2
+}
