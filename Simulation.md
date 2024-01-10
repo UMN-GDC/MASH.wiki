@@ -1,4 +1,7 @@
-
+---
+execute:
+  echo: false
+---
 This simulation completely generates [genotypes](#genotype-simulation) (G) and [phenotypes](#phenotypes) (Y) for multiple simulated [ancestries](#ancestries) while controlling for the heritability ($h^2$) within and across said ancestries. The genotypes are generated from a set of simulated allelic frequencies ($f$). We simulate ancestries by creating clusters of allelic frequencies
 
 
@@ -12,14 +15,13 @@ flowchart TB
   ethBalance --> subjAncestry
   siteInput --> balance
   causalShared -->geneEffects
-
   balance --> subjSite
+  geneInput --> causalShared
 
   subgraph User Input
-    balance(Ancestry cross \n site balance)
-    geneInput("# SNPs \n # Ancestries \n p(Causal) \n p(Shared)")
-    siteInput("# subjects \n # sites \n balance")
-    input("Heritability")
+    geneInput("# SNPs, (M) \n # Ancestries (O) \n Proportion causal (p) \n Proportion similar, p(Shared)")
+    siteInput("# subjects (N) \n # sites (N_S) \n balance")
+    input("Heritability, h2")
   end
 
   subgraph Allele frequencies 
@@ -32,7 +34,7 @@ flowchart TB
   end
 
   subgraph Subjects
-     subjSite(Sample subject \n Site)
+     subjSite(Assign subject \n Site)
      subjAncestry(Sample subject \n Ancestry)
      subjGeno(Sample subject \n genotype)
 
@@ -54,7 +56,7 @@ flowchart TB
     SiteEffects --> phenotype
     errors --> phenotype 
   end
-``````
+```
 
 
 
@@ -68,51 +70,84 @@ The simulation starts by simulating Single Nucleotide Polymorphisms at $M$ posit
 
 Each of these steps are outlined in further detail below
 
+## Study design
+Simulation of imbalanced study designs are possible both in terms of subjects at each site and in terms of distribution of subject ancestries at each site. If a balanced design is desired, subjects are equally split across each site, and the number of subjects must be divisible by the number of sites. If an imbalanced design is desired, they are sampled from a dirichlet distribution as
+
+$$
+  ∀ l \in \{1,\dots, L\}, N_l \stackrel{indep}{\sim} Dirichlet(α) \\
+  \text{for the full $O-$vector} \\
+  (N_1, \dots, N_L) \sim Dirichlet(α) \\
+$$
+
 ## Commmon Ancester
 
 Each subject ($i\in \{1\dots N\}$) in this simulation is assumed to come from exactly one of multiple ancestries (there is no admixing). Each ancestry is assumed to spring from a common ancestor (as is supported through modern evolutionary theory). 
 
+
+
 ```mermaid
+%%| label: fig-ancestries
+%%| caption: Diagram of deriving ancestries from a common ancestor.
 flowchart TB
   common(Common Ancestry)
   a1(Ancestry 1)
   a2(Ancestry 2)
-  more(...)
+  more("...")
+  aO(Ancestry O)
 
   common --> a1
   common -->a2
   common --> more
-
+  common --> aO
 ```
-![Diagram of ancestral relatedness structure](figures/relatednessTree.png)
 
 The common ancester is defined by a vector of allelic frequencies ($f_{*0}$) across all SNPs ($j\in \{1\dots M\}$). The common allele frequencies are simulated form a uniform distribution with lower and upper parameters 0.05 and 0.95 to avoid allele frequencies that would be filtered out for analysis anyway (minor allele frequencies < 0.05). The sampling distribution is desribed as
 
-```math
-f_{j0} \stackrel{iid}{\sim} Uniform(0.05,0.95)
-```
-
+$$
+  ∀ m∈ \{1, …, M\}, f_{m0} \stackrel{iid}{\sim} Uni(0.1, 0.9) \\
+  f_{*0} \sim Unif(0.1, 0.9)\\
+$$
 
 ## Ancestries
 Furthermore, for simulation purposes, we assume that the resulting modern ancestries derived from said common ancestor are derived from stochastic differences in allelic frequencies. More precisely, we assume that each ancestry is a random realization of a Beta distribution with the same mean as the common ancestry and an appropriately chosen variance. This amounts to a sampling as follows
 
-```math
-f_{jk} \stackrel{indep}{\sim} Beta()
-```
+$$
+  ∀ k ∈ \{1, …, O\}, ∀ m ∈\{1, …, M\}, f_{mk} \sim Beta(f_{0m}(1- θ_k)/θ_k, (1-f_{0m})(1-θ_k)/θ_k)
+$$
 
-The full vector is sampled as
+This supoposes the allele frequencies of the newer ancestors are random flucuations centered at the allele frequencies of the common ancestor. This is because the mean for the $X \sim Beta(α, β)$ distribution is  
 
-```math
-f_{*k} \sim Beta()
-```
+$$
+  E(X) = \frac{ α} { α + β} = f_{0m}
+$$
+
+And the variance is 
+
+$$
+  Var(X) = \frac{ α β}{ (α + β)^2(α + β + 1)} \\
+  = f_{0m}(1-f_{0m})θ_k 
+$$
+
+Theoretically, $θ_k$ could differ for each ancestry, but initially we keep $θ_k$ consistent across all ancestries and the high dimensionality is such that the differences in allele frequency still define distinct clusters.
+
+
 
 ## Genotypes
 
 The genotypes of each of the subjects are assumed to be independent draws from a $binomial(2, f_{*k})$ given the subjects ancestry k
 
-```math
-G_{ij} \sim Bin(2, f_{jk})
-```
+$$
+  ∀ m ∈\{1, …, M\}, n ∈ \{1, …, n\}, G_{mo} \sim Bin(2, f_{jo}), \text{ given subject n in ancestry o} 
+$$
+
+## Effects
+
+### SNP effects
+
+### Site effects
+
+### Noise
+
 
 
 # Phenotypes
@@ -129,17 +164,21 @@ It has been suggested that a SNP effect is related to its observed frequency. AD
 # Appendix of symbols
 
 | Symbol | Definition |
-| ------ | ---------- |
-| $N$ | Number of subjects |
-| $M$ | Number of SNPs |
-| $O$ | Number of ancestries |
-| $i$ | Subject index, $i \in \{1, \dots , N\}$ |
-| $j$ | SNP index, $j\in \{1, \dots, M\}$|
-| $k$ | Subject ancestry, $k\in \{0\dots O\}$ |
+| ------ | ---------- | 
+| $L$ | Number of sites | 
+| $M$ | Number of SNPs | 
+| $N$ | Number of subjects | 
+| $O$ | Number of ancestries | 
+| $l$ | site index $l\in \{1, \dots, L\}$ | 
+| $m$ | SNP index, $m\in \{1, \dots, M\}$|
+| $n$ | Subject index, $n \in \{1, \dots , N\}$ |
+| $o$ | Ancestry index index, $o \in \{0, \dots , O\}$ |
 | $f$ | allelic frequencies, dimension $M \times O$ |
 | $f_{*k}$ | column vector of allelic frequencies for ancestry $k$ |
 | $\tau$ | variance associated with simulating allelic frequencies of the ancestries derived from the common ancestor |
-
+| $p_{c}$| Proportion of genome considered causal (with nonzero effect) |
+| $p_{s}$| $2$-vector of proportion of genome with similar allele frequencies across ancestries in the casual and in the non-causal regions|
+| $N_l$ | is number of subjects at site l |
 
 
 
