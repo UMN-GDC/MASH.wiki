@@ -128,7 +128,12 @@ $$
   = f_{0m}(1-f_{0m})θ_k 
 $$
 
-Theoretically, $θ_k$ could differ for each ancestry, but initially we keep $θ_k$ consistent across all ancestries and the high dimensionality is such that the differences in allele frequency still define distinct clusters.
+Therefore, the simulated allele frequencies will be centered at allele frequencies of the common ancestor, and the spread of the resulting ancestries will be random fluctions around that center controlled by $θ_k$.Theoretically, $θ_k$ could differ for each ancestry, but initially we keep $θ_k$ consistent across all ancestries and the high dimensionality is such that the differences in allele frequency still define distinct clusters.
+
+
+
+Insert image of simulation and centers
+
 
 
 
@@ -137,22 +142,44 @@ Theoretically, $θ_k$ could differ for each ancestry, but initially we keep $θ_
 The genotypes of each of the subjects are assumed to be independent draws from a $binomial(2, f_{*k})$ given the subjects ancestry k
 
 $$
-  ∀ m ∈\{1, …, M\}, n ∈ \{1, …, n\}, G_{mo} \sim Bin(2, f_{jo}), \text{ given subject n in ancestry o} 
+  ∀ m ∈\{1, …, M\}, n ∈ \{1, …, n\}, G_{mo} \sim Bin(2, f_{mo}), \text{ given subject n in ancestry o} 
 $$
 
-## Effects
+# Effects
 
-### SNP effects
+The effects are simulated such that the phenotypic variance attributable to SNP effects (as opposed to random variances), also defined as the heritabilty ($h^2$), is controlled to equal a user specified input.
 
-### Site effects
+$$
+  h^2 = \frac{ σ_g^2}{ σ_g^2 + σ_e^2}
+$$
 
-### Noise
+
+## SNP effects
+
+The SNPs effects are supposed to be inversely related to their respective minor allelic frequencies. So, to this end, the SNP effects are sampled as follows
+$$
+  ∀ m ∈ \{1, …, M\}, o ∈ \{1, …, O\}, β_{mo} ~ N(0, \frac{ σ_g^2}{M f_{mo}(1-f_{mo})})
+$$
+## Noise
+The random noise is simulated so as to satisfy the prescribed heritability so 
+
+$$
+  ϵ_n ~ N(0, 1-)
+$$
+
+## Site effects
+
+The site effects aren't assumed to be correlated with the SNP effects  and so can either be sample from a normal distribution as $γ_l \sim N(0, σ_s^2)$ or it can be prespecified to an arbitrary set of fixed effects. In some instances, sites can additionally have their own variances (heteroskedastic).
 
 
 
 # Phenotypes
 
-The phenotypes are simulated such that 
+The phenotypes are simulated from a linear model combining all of the above effects as 
+
+$$
+  Y_{n} = X_cβ_c + ∑_{m=1}^M G_{mn}β_{mo} + ∑_{l=1}^LX_{S,il}β_{S,l} + ϵ_n, \text{Given subject n is in ancestry } o
+$$
 
 1. The heritability is controlled to a prespecified value ($h^2$)
 2. The affect of a given SNP is related to it's allelic frequency
