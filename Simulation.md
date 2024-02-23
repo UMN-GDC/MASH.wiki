@@ -158,12 +158,8 @@ $$
   ∀ m ∈\{1, …, M\}, n ∈ \{1, …, n\}, G_{mo} \sim Bin(2, f_{mo}), \text{ given subject n in ancestry o} 
 $$
 
-
-
-
-Insert image of simulation and centers
-
-
+<!---insert figures/samplesNCenters.png   -->
+!(figures/samplesNcentersOnPCs.png)
 
 
 # Effects
