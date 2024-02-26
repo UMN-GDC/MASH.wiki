@@ -159,9 +159,7 @@ $$
 $$
 
 <!---insert figures/samplesNCenters.png   -->
-!(/figures/samplesNcentersOnPCs.png)
-
-
+![A figure](figures/sampleCenters.png)
 # Effects
 ("Simulate/simulation_helpers/pheno.py" sim_pheno)
 
