@@ -96,9 +96,10 @@ $$
 Note that right now this is restricted to a symmetric dirichlet parameter (i.e. $∀i, α_i = α$). Each subject ($i\in \{1\dots N\}$) in this simulation is assumed to come from exactly one (No admixing) of multiple ancestries (there is no admixing). Each ancestry is assumed to spring from a common ancestor (as is supported through modern evolutionary theory). 
 
 ### Ancestry
+("Simulate/simulation_helpers/clusters.py" assign_clusters) 
+
 
 Ancestries can be either assigned equally across all sites, their overall proportions sampled from a symmetric dirichlet distribution in which case the numbers of each ancestry may differ across each site.
-("Simulate/simulation_helpers/clusters.py" assign_clusters) 
 
 Differentiation between ancestries is achieved by changing the allele frequencies ($f_{*}$) observed between the populations. 
 ```mermaid
@@ -175,19 +176,22 @@ If there it is assumed that there are effects shared between ancestries (homogen
 $$
   h_o^2 = \frac{ σ_{g,hom}^2 + σ_{g,het,o}^2}{ σ_{g,hom,o}^2 + σ_{g,het,o}^2 + σ_e^2}
 $$
+
 While, this doesn't fix the heritability for ancestry o precisely to the specified heritability it is generally very close.
 
 
 ## SNP effects
 The SNPs effects are supposed to be inversely related to their respective minor allelic frequencies. So, to this end, the SNP effects are sampled as follows
+
 $$
   ∀ m ∈ \{1, …, M\}, o ∈ \{1, …, O\}, β_{mo} \sim N(0, \frac{ σ_g^2}{M f_{mo}(1-f_{mo})})
 $$
 
 Some portion of the effects are assumed to be homogeneous (w.r.t. ancestry) and so the allele frequency is taken to be the overall allele frequency in the overall sample. Some portion of the effects are assumed to be heterogeneous (w.r.t. ancestry) and so the allele frequency is taken to be the allele frequency within the given ancestry.
 
-![Distribution of homogeneous SNP effects](figures/SNPeffects.png)
-![Ancestry specific distribution of SNP effects](figures/ancSNPeffects.png)
+![SNP effects across the genome.](figures/betaEffects.png)
+![Distribution of homogeneous SNP effects.](figures/SNPeffects.png)
+![Ancestry specific distribution of SNP effects.](figures/ancSNPeffects.png)
 
 
 ## Noise
@@ -223,7 +227,7 @@ $$
 $$
 
 $$
-  \bm{Y} = X_cβ_c + Gβ_{hom} + ∑_{o=1}^O I(n ∈  o)Gβ_o + X_Sβ_S + ϵ_n
+  Y = X_cβ_c + Gβ_{hom} + ∑_{o=1}^O I(n ∈  o)Gβ_o + X_Sβ_S + ϵ_n
 $$
 
 
