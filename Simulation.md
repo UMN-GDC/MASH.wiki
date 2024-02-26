@@ -159,7 +159,7 @@ $$
 $$
 
 <!---insert figures/samplesNCenters.png   -->
-!(figures/samplesNcentersOnPCs.png)
+!(/figures/samplesNcentersOnPCs.png)
 
 
 # Effects
