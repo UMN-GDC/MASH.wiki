@@ -159,7 +159,8 @@ $$
 $$
 
 <!---insert figures/samplesNCenters.png   -->
-![A figure](figures/sampleCenters.png)
+![Simulated subjects and ancestry centers plotted on first two genomic principal components.](figures/sampleCenters.png)
+![1kg subjects plotted on first two genomic principal components.](figures/thousgPCs.png)
 # Effects
 ("Simulate/simulation_helpers/pheno.py" sim_pheno)
 
@@ -184,6 +185,11 @@ $$
 $$
 
 Some portion of the effects are assumed to be homogeneous (w.r.t. ancestry) and so the allele frequency is taken to be the overall allele frequency in the overall sample. Some portion of the effects are assumed to be heterogeneous (w.r.t. ancestry) and so the allele frequency is taken to be the allele frequency within the given ancestry.
+
+![Distribution of homogeneous SNP effects](figures/SNPeffects.png)
+![Ancestry specific distribution of SNP effects](figures/ancSNPeffects.png)
+
+
 ## Noise
 The random noise is simulated so as to satisfy the prescribed heritability so 
 
